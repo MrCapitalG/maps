@@ -1,0 +1,138 @@
+[gd_scene load_steps=16 format=3 uid="uid://bo33klvhwbnx3"]
+
+[ext_resource type="Texture2D" uid="uid://caf65qsibcenn" path="res://icons/pause.png" id="1_ukt20"]
+[ext_resource type="Script" path="res://Camera.cs" id="2_4rbmm"]
+[ext_resource type="Texture2D" uid="uid://cxxqdeoaxko2l" path="res://icons/1.png" id="2_q2pgk"]
+[ext_resource type="Script" path="res://Florida.cs" id="2_snrab"]
+[ext_resource type="Texture2D" uid="uid://dqf1chm64i71p" path="res://icons/2.png" id="3_6po08"]
+[ext_resource type="Script" path="res://Triangle.cs" id="3_m7y5r"]
+[ext_resource type="Texture2D" uid="uid://0jswi1kv1aqq" path="res://icons/3.png" id="4_nstaw"]
+[ext_resource type="Script" path="res://States.cs" id="4_vopx0"]
+[ext_resource type="Texture2D" uid="uid://bkphb540cerc0" path="res://icons/4.png" id="5_nnyg8"]
+[ext_resource type="ArrayMesh" path="res://meshes/Idaho.tres" id="6_cw33d"]
+[ext_resource type="Texture2D" uid="uid://bq3yxdeg40xqm" path="res://icons/5.png" id="6_h2rl0"]
+[ext_resource type="Script" path="res://Main.cs" id="7_bfqjb"]
+[ext_resource type="Shader" path="res://shaders/outline3.gdshader" id="7_mxpwi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rtk0x"]
+render_priority = 1
+shader = ExtResource("7_mxpwi")
+shader_parameter/outline_color = null
+shader_parameter/outline_threshold = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lbn2k"]
+next_pass = SubResource("ShaderMaterial_rtk0x")
+albedo_color = Color(0, 1, 1, 1)
+
+[node name="Node" type="Node"]
+
+[node name="UserInterface" type="CanvasLayer" parent="."]
+
+[node name="PopupMenu" type="PopupMenu" parent="UserInterface"]
+size = Vector2i(136, 116)
+item_count = 4
+item_0/text = "Declare War"
+item_1/text = "Offer Gifts"
+item_1/id = 1
+item_2/text = "Create Alliance"
+item_2/id = 2
+item_3/text = "Kiss my ass"
+item_3/id = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="UserInterface"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -81.0
+offset_right = 82.0
+offset_bottom = 50.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/CenterContainer"]
+layout_mode = 2
+
+[node name="Date" type="Label" parent="UserInterface/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "January 1, 1337 00:00"
+
+[node name="CenterContainer" type="CenterContainer" parent="UserInterface/CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="GameState" type="Label" parent="UserInterface/CenterContainer/VBoxContainer/CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "- Paused -"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UserInterface"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -152.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 35.0
+grow_horizontal = 0
+
+[node name="TimeScalePause" type="Button" parent="UserInterface/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("1_ukt20")
+
+[node name="TimeScale1" type="Button" parent="UserInterface/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("2_q2pgk")
+
+[node name="TimeScale2" type="Button" parent="UserInterface/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("3_6po08")
+
+[node name="TimeScale3" type="Button" parent="UserInterface/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("4_nstaw")
+
+[node name="TimeScale4" type="Button" parent="UserInterface/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("5_nnyg8")
+
+[node name="TimeScale5" type="Button" parent="UserInterface/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("6_h2rl0")
+
+[node name="Graphics" type="Node3D" parent="."]
+
+[node name="Camera" type="Camera3D" parent="Graphics"]
+transform = Transform3D(-1, 8.74228e-08, 3.82137e-15, 0, -4.37114e-08, 1, 8.74228e-08, 1, 4.37114e-08, 106.749, 77.7291, 42.6359)
+current = true
+script = ExtResource("2_4rbmm")
+
+[node name="RayCast3D" type="RayCast3D" parent="Graphics/Camera"]
+
+[node name="Florida" type="Node3D" parent="Graphics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15244, -1.59441, 0.855171)
+visible = false
+script = ExtResource("2_snrab")
+
+[node name="Triangle" type="Node3D" parent="Graphics"]
+visible = false
+script = ExtResource("3_m7y5r")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Graphics"]
+
+[node name="States" type="Node3D" parent="Graphics"]
+script = ExtResource("4_vopx0")
+
+[node name="SampleIdaho" type="MeshInstance3D" parent="Graphics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0556946, 0.246097, -0.0790863)
+visible = false
+mesh = ExtResource("6_cw33d")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_lbn2k")
+
+[node name="Main" type="Node" parent="."]
+script = ExtResource("7_bfqjb")
